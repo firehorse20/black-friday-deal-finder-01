@@ -14,8 +14,12 @@ import { buildDossier } from "./vendor/makefun-frontend.ts";
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)));
 const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? "/output");
 
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
+// Only clear previous output inside outDir; never remove outDir itself:
+// in the grader /output is a mount point and removing it fails (errno -4094).
+for (const name of ["app", "screenshots", "dossier.json"]) {
+  rmSync(join(outDir, name), { recursive: true, force: true });
+}
 
 for (const name of ["app", "screenshots"]) {
   const src = join(repoRoot, name);
