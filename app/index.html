@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bargain Beacon — Real Black Friday Deals, Checked Today</title>
+<meta name="description" content="A Black Friday deal finder with real, checked prices: 34 verified deals from Amazon, Best Buy, Target, Walmart and Home Depot, each with its store link and check time.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">BLACK FRIDAY &middot; CYBER MONDAY &middot; 2026</p>
+  <h1>Bargain Beacon</h1>
+  <p class="tagline">Real Black Friday deals, checked by hand — no inflated “was” prices, no invented bargains.</p>
+  <div class="stats" id="stats"></div>
+  <p class="checked" id="checked"></p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Find a deal">
+    <input id="search" type="search" placeholder="Search a product, store or category…" aria-label="Search deals">
+    <div class="chips" id="categories" role="group" aria-label="Category"></div>
+    <div class="selects">
+      <label>Store
+        <select id="store"></select>
+      </label>
+      <label>Min. discount
+        <select id="minpct">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="pct">Biggest discount</option>
+          <option value="price">Lowest price</option>
+          <option value="save">Biggest saving ($)</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="picks-wrap" aria-label="Top picks">
+    <h2>Top 5 deepest cuts</h2>
+    <ol class="picks" id="picks"></ol>
+  </section>
+
+  <section aria-label="Deals">
+    <div class="list-head">
+      <h2>All verified deals</h2>
+      <p id="count"></p>
+    </div>
+    <div class="grid" id="deals"></div>
+    <p class="empty" id="empty" hidden>No deals match those filters — try widening the search.</p>
+  </section>
+
+  <section class="offers-wrap" aria-label="Storewide offers">
+    <h2>Storewide offers (no single price — codes and sales)</h2>
+    <ul class="offers" id="offers"></ul>
+  </section>
+
+  <section class="method" aria-label="How prices were checked">
+    <h2>How we checked</h2>
+    <p>Every priced deal on this page was read from the named store’s own Black Friday listing, or from a deals roundup that names the store, on 28 November 2026 (Singapore time). The “usual” price is the store’s own usual or list price for the same item, so the discount is the store’s own arithmetic — never a made-up “was” price. Each card names its source and the time it was checked. Storewide percent-off sales are listed separately, without a invented price, because they have no single sale price.</p>
+    <p>The verdict on each card is computed from the discount alone: 55% off or more is a <strong>True bargain</strong>, 40–54% a <strong>Strong price</strong>, 25–39% a <strong>Good deal</strong>, 15–24% a <strong>Fair deal</strong>, and under 15% a <strong>Routine sale</strong>. Prices change fast on Black Friday — always confirm the price on the store page before you buy.</p>
+    <p>Sale windows: Amazon 19–30 Nov · Best Buy 19–28 Nov (doorbusters to 29 Nov) · Target 22–29 Nov · Walmart 23–29 Nov · Home Depot to 2 Dec. Cyber Monday is 30 Nov 2026.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Bargain Beacon — an independent deal finder. Not affiliated with Amazon, Best Buy, Target, Walmart, Home Depot or any brand named here. Product names and store names belong to their owners.</p>
+  <p><a href="https://make.fun/bounty/black-friday-deal-finder-01">Built for make.fun’s Black Friday deal finder bounty</a></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
