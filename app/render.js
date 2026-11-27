@@ -51,6 +51,20 @@ export function renderTopPicks(list, el) {
   }).join("");
 }
 
+// Top 5 by dollars saved, not by percent: a 68% cut on a $30 game saves
+// less than a 30% cut on a $2,500 TV, and shoppers care about the dollars.
+export function renderTopSavings(list, el) {
+  const top = [...list].sort((a, b) => savedAmount(b) - savedAmount(a)).slice(0, 5);
+  el.innerHTML = top.map((deal, i) => {
+    const saved = savedAmount(deal);
+    return '<li class="pick"><span class="pick-rank">#' + (i + 1) + '</span>' +
+      '<span class="pick-name">' + esc(deal.product) + '</span>' +
+      '<span class="pick-store">' + esc(deal.store) + '</span>' +
+      '<span class="pick-price">' + money(deal.sale) + ' <s>' + money(deal.usual) + '</s></span>' +
+      '<span class="pick-pct">-' + moneyShort(saved) + '</span></li>';
+  }).join("");
+}
+
 export function renderOffers(offers, el) {
   el.innerHTML = offers.map((o) =>
     '<li class="offer"><span class="offer-store">' + esc(o.store) + '</span>' +
