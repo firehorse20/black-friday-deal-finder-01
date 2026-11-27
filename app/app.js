@@ -3,7 +3,7 @@
 
 import { DEALS, OFFERS, STORES, CATEGORIES, CHECKED_DATE } from "./deals.js";
 import { discountPct, savedAmount } from "./verdicts.js";
-import { renderDeals, renderTopPicks, renderOffers, renderStats } from "./render.js";
+import { renderDeals, renderTopPicks, renderTopSavings, renderOffers, renderStats } from "./render.js";
 
 const state = { q: "", category: "All", store: "All", minPct: 0, sort: "pct" };
 
@@ -68,6 +68,7 @@ function buildControls() {
 buildControls();
 renderStats(DEALS, document.getElementById("stats"));
 renderTopPicks(DEALS, document.getElementById("picks"));
+renderTopSavings(DEALS, document.getElementById("savings-picks"));
 renderOffers(OFFERS, document.getElementById("offers"));
 document.getElementById("checked").textContent = "Prices checked " + CHECKED_DATE + " (SGT)";
 applyFilters();
