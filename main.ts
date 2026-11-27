@@ -6,7 +6,7 @@
 // Run locally:  MAKEFUN_OUTPUT_DIR=out node main.ts
 // In the grader: /output is the output directory.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -33,4 +33,21 @@ writeFileSync(
   }),
 );
 
+// Verify the output before declaring success: a silent copy of a broken
+// tree used to pass as a good build. Every screenshot must exist and be
+// non-empty, the app entry point must be present, and the dossier must
+// parse back as JSON.
+const shots = readdirSync(join(outDir, "screenshots")).filter((f) => f.endsWith(".jpg"));
+if (shots.length !== 4) throw new Error(`expected 4 screenshots, found ${shots.length}`);
+for (const f of shots) {
+  if (statSync(join(outDir, "screenshots", f)).size === 0) throw new Error(`empty screenshot ${f}`);
+}
+if (!existsSync(join(outDir, "app", "index.html"))) throw new Error("missing app/index.html in output");
+const dossier = JSON.parse(readFileSync(join(outDir, "dossier.json"), "utf8"));
+if (!dossier || typeof dossier !== "object") throw new Error("dossier.json did not parse");
+if (!Array.isArray(dossier.images) || dossier.images.length !== shots.length) {
+  throw new Error(`dossier lists ${dossier.images?.length ?? 0} images, expected ${shots.length}`);
+}
+
 console.log(`wrote ${outDir} (app/, screenshots/, dossier.json)`);
+console.log(`verified ${outDir}: ${readdirSync(join(outDir, "app")).length} app files, ${shots.length} screenshots, dossier ok`);
